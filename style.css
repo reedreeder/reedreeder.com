@@ -49,6 +49,24 @@ main {
 	background-color: #f9b42f;
 }
 
+/* iOS only: Safari 26 colors its bottom bar from a fixed element at that edge,
+   so this yellow sliver (6px on screen) overrides the brown page color there */
+.bottom-tint {
+	display: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+	.bottom-tint {
+		display: block;
+		position: fixed;
+		bottom: -8px;
+		left: 0;
+		width: 100%;
+		height: 14px;
+		background-color: #f9b42f;
+	}
+}
+
 .dickbar {
 	white-space: nowrap;
 }
